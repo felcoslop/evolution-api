@@ -1,0 +1,37 @@
+name: Build imagem Evolution 2.3.7 com correções (tiZAP)
+
+# Constrói a Evolution a partir do código deste branch (2.3.7 + correções, ver TIZAP-FIXES.md)
+# e publica em ghcr.io/felcoslop/evolution-api-pro.
+on:
+  push:
+    branches: ['tizap/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64
+          tags: |
+            ghcr.io/felcoslop/evolution-api-pro:2.3.7
+            ghcr.io/felcoslop/evolution-api-pro:2.3.7-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

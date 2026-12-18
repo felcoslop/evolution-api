@@ -15,6 +15,12 @@ COPY ./tsup.config.ts ./
 
 RUN npm ci --silent
 
+# Backport do PR #2788 (Baileys rc.9 passa a confirmar stanzas <status>; ver TIZAP-FIXES.md).
+# Falha o build se a versão do Baileys ou os trechos-âncora mudarem.
+COPY ./patches ./patches
+RUN node ./patches/patch-baileys-status.cjs ./node_modules/baileys \
+    && node --check ./node_modules/baileys/lib/Socket/messages-recv.js
+
 COPY ./src ./src
 COPY ./public ./public
 COPY ./prisma ./prisma
