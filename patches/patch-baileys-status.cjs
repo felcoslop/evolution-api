@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const root = process.argv[2] || '/evolution/node_modules/baileys';
+const root = path.resolve(process.argv[2] || '/evolution/node_modules/baileys');
 const version = require(path.join(root, 'package.json')).version;
 if (version !== '7.0.0-rc.9') throw new Error(`Baileys ${version}: patch feito para 7.0.0-rc.9`);
 
